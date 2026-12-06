@@ -1,10 +1,26 @@
-# GGamezone — Game & Hardware Compatibility
+# GGamezone — Personalized Game & Hardware Compatibility
 
 **Full-stack web application | Bachelor's thesis | June 2023**
 
 Ștefania Iriza — Politehnica University Timișoara
 
 GGamezone helps PC gamers compare their hardware against minimum and recommended game requirements without installing a separate desktop application.
+
+## 2026 interactive portfolio demo
+
+**Your PC. Your next adventure.**
+
+Open [demo/index.html](demo/index.html) locally through a static server:
+
+```bash
+python -m http.server 8000 --directory demo
+# Open http://localhost:8000
+node --test demo/engine.test.js
+```
+
+The new demo includes a responsive interface, dark/light themes, hardware profile, genre-based ranking, minimum/recommended compatibility explanations, filters and browser-local favorites. No login, database or API key is needed. The six fictional games and hardware tiers are synthetic; this is a deterministic recommendation system, not ML or measured performance. Tests are supplied; execution status is not yet verified.
+
+See [security scope](SECURITY.md) and [changelog](CHANGELOG.md).
 
 ## Features (original academic project)
 

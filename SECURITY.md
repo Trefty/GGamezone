@@ -1,0 +1,7 @@
+# Security and deployment scope
+
+The 2026 browser-only demo is separate from the 2023 PHP/MySQL application. It has no network calls, authentication, remote storage or secrets. It validates hardware inputs, renders text with textContent, restricts resources with a CSP and stores only non-sensitive preferences in localStorage. Browser storage is not encrypted; do not enter personal information. The demo catalog is fictional.
+
+The legacy application is archival and must not be deployed publicly. Previously exposed DB and Google OAuth credentials must be rotated or revoked immediately; current-branch edits do not erase Git history. Google OAuth remains disabled. Static review found remaining concerns around CSRF, session fixation, output encoding, legacy SQL construction, error disclosure, password policy and dependency versions. A complete audit needs database fixtures, runtime testing and dependency scanning. Third-party media licensing is unverified. Keep the repository private until credentials and publication rights are resolved. If using a static host, publish only the demo directory, not the legacy application.
+
+No claim of a completed penetration test or production security certification is made.

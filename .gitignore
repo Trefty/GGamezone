@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+/vendor/
+*.sql
+*.log
+.idea/
+.vscode/

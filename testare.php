@@ -66,9 +66,9 @@
         die("Pagina nu este disponibilă. Încearcă mai târziu.");
     }
     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['joc_id']) && isset($_POST['placa_video']) && isset($_POST['procesor'])) {
-     $selectedGameId = $_POST['joc_id'];
-    $selectedVideoCardId = $_POST['placa_video'];
-    $selectedProcessorId = $_POST['procesor'];
+     $selectedGameId = (int) ($_POST['joc_id'] ?? 0);
+    $selectedVideoCardId = (int) ($_POST['placa_video'] ?? 0);
+    $selectedProcessorId = (int) ($_POST['procesor'] ?? 0);
  $stmt_requirements = $conn->prepare("SELECT * FROM jocurilevideo WHERE id = ?");
      $stmt_requirements->bind_param("i", $selectedGameId);
    $stmt_requirements->execute();

@@ -139,7 +139,7 @@ if ($conn->connect_error) {
     die("Pagina nu este disponibilă. Încearcă mai târziu.");
 }
     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['joc_id'])) {
-      $selectedGameId = $_POST['joc_id']; 
+      $selectedGameId = (int) ($_POST['joc_id'] ?? 0); 
       $sql_game = "SELECT * FROM jocurilevideo WHERE id = ?";
      $stmt_game = $conn->prepare($sql_game);
      $stmt_game->bind_param("i", $selectedGameId);

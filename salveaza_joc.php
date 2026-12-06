@@ -79,7 +79,7 @@
     if (isset($_SESSION['nume_de_utilizator'])) {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           $joc = $_POST['joc'];
-           $dbh = new PDO('mysql:host=localhost;dbname=users', 'root', 'Galardo45');
+           $dbh = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('USERS_DB_NAME') ?: 'users') . ';charset=utf8mb4', getenv('DB_USER') ?: 'ggamezone', getenv('DB_PASSWORD') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
            $stmt = $dbh->prepare('SELECT id FROM utilizatori WHERE nume_de_utilizator = ?');
           $stmt->execute([$_SESSION['nume_de_utilizator']]);
          $user = $stmt->fetch(PDO::FETCH_ASSOC);

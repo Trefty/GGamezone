@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: application/json');
-$conn = new mysqli('localhost', 'root', 'Galardo45', 'licenta');
+$conn = new mysqli(getenv('DB_HOST') ?: 'localhost', getenv('DB_USER') ?: 'ggamezone', getenv('DB_PASSWORD') ?: '', getenv('GAMES_DB_NAME') ?: 'licenta');
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }

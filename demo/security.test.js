@@ -1,0 +1,10 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {validate,rank,catalog} = require('./engine.js');
+const p = {cpu:2,gpu:2,ram:16,storage:100,genre:'Adventure'};
+test('reject missing or malformed profiles',()=>{for(const v of [null,undefined,{},[], 'bad']) assert.throws(()=>validate(v));});
+test('reject invalid CPU and GPU tiers',()=>{for(const k of ['cpu','gpu']) for(const v of [0,4,-1,1.5,'2',{},null]) assert.throws(()=>validate({...p,[k]:v}));});
+test('reject malformed RAM and storage',()=>{for(const k of ['ram','storage']) for(const v of [-1,1.5,NaN,Infinity,'16',{},null,100001]) assert.throws(()=>validate({...p,[k]:v}));});
+test('reject markup and unexpected genres',()=>{for(const v of ['<b>test</b>','__proto__','',{},null]) assert.throws(()=>validate({...p,genre:v}));});
+test('boundary conditions and deterministic ranking',()=>{for(const q of [{...p,ram:2,storage:0},{...p,ram:256,storage:100000}]){assert.doesNotThrow(()=>validate(q));assert.deepEqual(rank(q),rank(q));}});
+test('ranking does not mutate catalog or profile',()=>{const before=JSON.stringify({p,catalog});rank(p);assert.equal(JSON.stringify({p,catalog}),before);});

@@ -18,7 +18,7 @@ python -m http.server 8000 --directory demo
 node --test demo/engine.test.js
 ```
 
-The new demo includes a responsive interface, dark/light themes, hardware profile, genre-based ranking, minimum/recommended compatibility explanations, filters and browser-local favorites. No login, database or API key is needed. The six fictional games and hardware tiers are synthetic; this is a deterministic recommendation system, not ML or measured performance. Tests are supplied; execution status is not yet verified.
+The new demo includes a responsive interface, dark/light themes, hardware profile, genre-based ranking, minimum/recommended compatibility explanations, filters and browser-local favorites. No login, database or API key is needed. The six fictional games and hardware tiers are synthetic; this is a deterministic recommendation system, not ML or measured performance. Six adversarial unit tests were executed successfully; the original functional suite is not independently verified in this assessment. The browser test attempt was blocked before page load. See the [security assessment](docs/security-assessment.md).
 
 See [security scope](SECURITY.md) and [changelog](CHANGELOG.md).
 
